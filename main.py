@@ -75,8 +75,11 @@ CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,user_id INTEGER REFERENC
             c.execute("INSERT INTO migrations VALUES('v4_categories')")
         c.execute("UPDATE sheet_sources SET running=0,last_status='Interrupted — will retry',next_run=0 WHERE running=1")
         if not c.execute('SELECT 1 FROM users').fetchone():
-            if not SETUP.exists():
-                SETUP.write_text(secrets.token_urlsafe(24),encoding='utf-8')
+         setup_key=os.getenv('CREATORVAULT_SETUP_KEY')
+            if setup_key is not None and len(setup_key)<32:
+                raise RuntimeError('CREATORVAULT_SETUP_KEY must contain at least 32 characters')
+            if setup_key is not None or not SETUP.exists():
+                SETUP.write_text(setup_key if setup_key is not None else secrets.token_urlsafe(24),encoding='utf-8')
                 try: SETUP.chmod(0o600)
                 except OSError: pass
             print('Owner setup key: read '+str(SETUP),flush=True)
