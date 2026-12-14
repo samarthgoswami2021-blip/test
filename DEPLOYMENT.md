@@ -1,12 +1,14 @@
 # Deployment — same Python application
 
-## Render (Blueprint)
-The included `render.yaml` configures one Python web service, HTTPS health check, secure cookies, and a 1 GB persistent disk mounted at `/data`. The Starter instance and persistent disk are paid Render resources; check current pricing before deployment. A free/ephemeral service is not suitable for this SQLite app because its database must survive restarts and redeploys.
+## Render (free demo Blueprint)
+The included `render.yaml` configures a free Python web service using temporary storage at `/tmp/creatorvault-data`. This avoids the `/data` permission error without a persistent disk. **The database and owner account can disappear whenever the free service sleeps, restarts, or redeploys. Use this only for a throwaway demo; do not enter important or client data.**
 
 1. Put the project in a GitHub repository. Keep `data/`, credentials, and `.env` files out of the repository; `.gitignore` already excludes these.
-2. In Render, choose **New → Blueprint**, connect the repository, and deploy the detected `render.yaml`.
-3. Wait for the service to become live, then open its **Shell** and run `cat /data/setup-key.txt`. Use that one-time key at the service's HTTPS URL to create the owner account. The file is deleted after successful setup.
-4. Confirm `/healthz` returns successfully and test sign-in before importing real data. Keep the setup key private.
+2. In Render, choose **New → Blueprint**, connect the repository, and deploy the detected `render.yaml`. When prompted for `CREATORVAULT_SETUP_KEY`, enter a private value of at least 32 characters. Generate one locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"` and save it privately.
+3. When the service is live, open its HTTPS URL and use the same setup key to create the owner account. No Shell access is needed. If the free instance loses its temporary database, create the owner account again with the same key.
+4. Confirm `/healthz` returns successfully. Keep the setup key private.
+
+For persistent data, use a paid compute plan and attach a persistent disk mounted at `/data`; set `CREATORVAULT_DATA=/data`. The Render service and disk incur charges.
 
 Google Sheets is optional. To enable it, add the service-account JSON in Render's **Secret Files** (for example `/etc/secrets/creatorvault-google.json`) and set `CREATORVAULT_GOOGLE_CREDENTIALS` to that exact path under the service's environment settings. Do not commit the JSON key. Add optional SMTP credentials through environment settings as needed; do not put secret values in `render.yaml`.
 
