@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: creatorvault-ai
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: pip install -r requirements-sheets.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /healthz
+    disk:
+      name: creatorvault-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: CREATORVAULT_DATA
+        value: /data
+      - key: CREATORVAULT_SECURE_COOKIE
+        value: "1"

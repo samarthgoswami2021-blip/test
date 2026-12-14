@@ -1,0 +1,12 @@
+# Client acceptance tests — before production
+- [ ] Copy and archive all original spreadsheets; confirm allowed headers, duplicate strategy, pricing history date semantics and profile identity.
+- [ ] Import sample plus actual anonymized export; verify category counts, raw source columns, profiles, price history and search.
+- [ ] Test 50,000 real-like rows and actual sync response size / RAM / latency; split large tabs if necessary.
+- [ ] Connect test Google workbook as Viewer for read-only; approve Editor only for test two-way source. Add stable IDs; test sheet->app update, app->sheet update, app->sheet append, conflict, row sort, removal, interrupted/restarted sync.
+- [ ] Verify conflicting edits are not silently overwritten; reconcile manually using Sync review. Avoid editing while syncing.
+- [ ] Verify owner/admin/editor/viewer permissions, invite expiry, disabling users and session revocation. Confirm SMTP invitation arrives in intended inbox.
+- [ ] Verify custom fields are searchable and source snapshots remain intact. Confirm optional local AI suggestions against known categories and disable if poor.
+- [ ] Test phone Chrome, Safari on iPhone if needed, and desktop Chrome/Edge using a real HTTPS URL, PWA home-screen install, filters, tables and navigation.
+- [ ] Verify HTTPS, secure cookies, authentication and access logs; review dependencies and have production security review performed. Do not expose keys or database.
+- [ ] Create local and offsite backup, restore into isolated environment; check after redeploy/reboot. Confirm monitoring and owner recovery plan.
+- [ ] Get client approval, then connect real sheets and turn on the scheduler. Monitor errors and backups; document handover.

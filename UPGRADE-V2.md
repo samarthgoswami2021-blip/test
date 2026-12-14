@@ -1,0 +1,11 @@
+# Upgrade CreatorVault from v1 to v2
+
+1. Stop the old server with Ctrl+C. Do not delete the old folder. Back up `data` (or your configured `CREATORVAULT_DATA`) in a secure separate location. You can use the v1 backup.py while the database is accessible.
+2. Extract this ZIP into a new directory. Copy the old `data` directory into the new `CreatorVault-AI` folder, or keep using the same external data directory via CREATORVAULT_DATA. Never copy a live SQLite database without a consistent backup; stop the server first. Do not copy the virtual environment. Avoid overwriting real data with sample files.
+3. Create the environment and install requirements as described in README.md. Start the new server. Tables for campaigns and shortlists are created automatically; existing accounts and profile records are not replaced. Login with your existing account. For a new database only, create an owner using the setup key.
+4. Test Import data > Preview import. Choose Add new only for normal migration. Update matching profiles is an explicit option, not automatic: it matches normalized social links, updates nonblank fields, keeps blank fields unchanged, and skips conflicting or archived records. Import preview runs a transaction and rolls it back. Preview and final import may differ if data changes in between. Rows without social links cannot reliably be deduplicated. Keep a verified backup before updating.
+5. Campaigns > New campaign. Open All influencers, filter, click + List on each relevant profile and select the campaign. Open the shortlist to see, remove, edit campaign or export CSV (owner/admin only). Campaign deletion does not delete creator records. Archived profiles are hidden until restored.
+6. Optional Google Sheets > follow GOOGLE-SHEETS.md. Manual one-way pull only, no live timer or write-back. Use Excel/CSV instead if you want to retire spreadsheets.
+
+## Verification
+- Existing v1 backend test (including 50,000 synthetic rows) and v2 tests pass. V2 tests cover preview rollback, update mode with blank preservation, shortlists, export permissions, archived profiles, mocked Google import and access controls. JavaScript syntax validated. Actual Google API, Windows and real browser/mobile workflows still need testing. No production deployment, actual client data mapping, scheduled cloud backups or advanced LLM AI included.
