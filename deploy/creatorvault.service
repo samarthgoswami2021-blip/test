@@ -1,0 +1,21 @@
+[Unit]
+Description=CreatorVault private creator directory
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=creatorvault
+Group=creatorvault
+WorkingDirectory=/opt/creatorvault
+EnvironmentFile=/etc/creatorvault.env
+ExecStart=/opt/creatorvault/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/creatorvault
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Encrypted CreatorVault offsite backup
+After=network-online.target
+[Service]
+Type=oneshot
+User=creatorvault
+Group=creatorvault
+WorkingDirectory=/opt/creatorvault
+EnvironmentFile=/etc/creatorvault.env
+EnvironmentFile=/etc/creatorvault-restic.env
+ExecStart=/opt/creatorvault/.venv/bin/python /opt/creatorvault/offsite_backup.py
+UMask=0077
+NoNewPrivileges=true
